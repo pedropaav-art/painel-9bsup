@@ -9,4 +9,4 @@ A barra de notícias traz títulos e links de fontes públicas: Exército Brasil
 
 ## Créditos
 - Fotos da tela História: Donatas Dabravolskas (CC BY-SA 4.0, recorte), Gustavo Siqueira (domínio público) e Rubens Costa Marques (CC BY-SA 4.0), via Wikimedia Commons. Links na própria tela.
-- Toques: notas do Manual de Toques do Exército, C 20-5 (1998), tocadas por síntese.
+- Toques: partituras do Manual de Toques do Exército, C 20-5 (1998), montadas com notas gravadas pelas U.S. Army Bands (domínio público).
