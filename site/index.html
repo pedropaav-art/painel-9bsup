@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-web="b3d0e51ff839">
+<html lang="pt-BR" data-web="0b1ebf2b5c71">
 <head>
 <meta charset="utf-8">
 <title>Painel da 1ª Seção</title>
@@ -751,7 +751,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
       ...NOTICIAS.filter((n) => dif(M.hoje, n.data) <= 60).map((n) => ({ k: 'Notícia', t: n.titulo, s: `${n.fonte}, ${br(n.data)}`, u: n.url })), { k: 'História', t: 'O 9º B Sup nasceu em 1989 da união de sete organizações militares' }, { k: 'História', t: 'Raiz de 1928: o Batalhão Guia Lopes faz cem anos em 1º de março de 2028' }];
     const um = (i, d) => `<span${d ? ' class="dup" aria-hidden="true"' : ''}><em class="${h(i.k)}">${h(i.k)}</em>${i.u && /^https:\/\//.test(i.u) ? `<a href="${h(i.u)}" target="_blank" rel="noopener"${d ? ' tabindex="-1"' : ''}>${h(i.t)}</a>` : h(i.t)}${i.s ? `<small>${h(i.s)}</small>` : ''}</span>`;
     const f = $('.fita'); f.innerHTML = its.map((i) => um(i)).join('') + its.map((i) => um(i, 1)).join('');
-    f.style.setProperty('--t', `${Math.max(60, its.reduce((a, i) => a + 5 + (i.t.length + (i.s || '').length) / 11, 0))}s`);
+    f.style.setProperty('--t', `${Math.max(60, its.reduce((a, i) => a + 5 + (i.t.length + (i.s || '').length) / 8, 0))}s`);
   }
   const horaDaqui = (t) => { const d = new Date(t), z = (n) => String(n).padStart(2, '0'); return `${z(d.getDate())}/${z(d.getMonth() + 1)} às ${z(d.getHours())}:${z(d.getMinutes())}`; };      // no fuso de quem está vendo
   function selo() {
@@ -768,7 +768,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
   const ir = (t) => { atual = t; telaAtual(true); t0 = Date.now(); };
 
   // ------------------------------------------------------------ modos e rodízio
-  const ids = Object.keys(TELAS), TEMPO = Math.max(8, +new URLSearchParams(location.search).get('tempo') || 30) * 1000;
+  const ids = Object.keys(TELAS), TEMPO = Math.max(8, +new URLSearchParams(location.search).get('tempo') || 60) * 1000;
   let t0 = Date.now(), parado = false;
   function modo() {
     const x = location.hash.slice(1), antes = tv; tv = x === 'tv' || x === 'tv-gabinete' || (!!manual && !x); gab = x === 'tv-gabinete' || (manual === 'tv-gabinete' && !x);
@@ -777,7 +777,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     if (M) { telaAtual(true); if (antes !== tv) t0 = Date.now(); }
   }
   const passo = (n) => ir(ids[(ids.indexOf(atual) + n + ids.length) % ids.length]);
-  setInterval(() => { if (!tv) return; if (parado) t0 += 250; const P = paginas.reduce((a, x) => Math.max(a, x.n), 1), cada = P > 1 ? Math.max(TEMPO * 0.4, TEMPO / P) : TEMPO, foi = Date.now() - t0;     // tela com páginas fica até mostrar todas
+  setInterval(() => { if (!tv) return; if (parado) t0 += 250; const P = paginas.reduce((a, x) => Math.max(a, x.n), 1), cada = P > 1 ? TEMPO * 2 / 3 : TEMPO, foi = Date.now() - t0;     // tela com páginas fica até mostrar todas
     $('.prog i').style.width = `${Math.min(100, (foi / cada / P) * 100)}%`; if (foi >= cada * P) return passo(1);
     if (!parado) for (const x of paginas) { const p = Math.floor(foi / cada) % x.n; if (p !== x.p) vira(x, p, true); } }, 250);
   // tela da história: destaca um marco por vez
@@ -881,7 +881,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     else if (b.dataset.sind) abreSind(b.dataset.sind);
     else if (b.dataset.ir) ir(b.dataset.ir);
     else if (b.dataset.fr) { const f = M.fracoes.find((x) => x.fracao === b.dataset.fr); abre(f.fracao, f.gente.length ? listaGente(f.gente) : '<p>Nenhum militar lançado nesta fração.</p>'); }
-    else { const f = { fechar: () => jan.close(), menu, vincular, 'salvar-sem': () => salvar(true), 'salvar-com': () => salvar(false), tv: () => abre('Modo TV', '<p>As telas se alternam a cada 30 segundos. Setas trocam de tela, espaço pausa, Esc sai.</p><button class="bt" data-x="tv1">Área comum<small>nenhum nome aparece, só postos e números</small></button><button class="bt b2" data-x="tv2">Gabinete do comandante<small>mostra nomes, menos em saúde e sindicância</small></button>'), tv1: () => ligaTV('tv'), tv2: () => ligaTV('tv-gabinete') }[b.dataset.x]; if (f) f(); }
+    else { const f = { fechar: () => jan.close(), menu, vincular, 'salvar-sem': () => salvar(true), 'salvar-com': () => salvar(false), tv: () => abre('Modo TV', '<p>Cada tela fica 1 minuto; se tiver mais de uma página, 40 segundos em cada. Setas trocam de tela, espaço pausa, Esc sai.</p><button class="bt" data-x="tv1">Área comum<small>nenhum nome aparece, só postos e números</small></button><button class="bt b2" data-x="tv2">Gabinete do comandante<small>mostra nomes, menos em saúde e sindicância</small></button>'), tv1: () => ligaTV('tv'), tv2: () => ligaTV('tv-gabinete') }[b.dataset.x]; if (f) f(); }
   });
   document.addEventListener('change', async (e) => { if (e.target.id !== 'arq' || !e.target.files[0]) return; try { clearInterval(vigia); conferida = null; resultado(await carregar(e.target.files[0]), false); } catch (x) { erro(x); } });
   const semAc = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
