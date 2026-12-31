@@ -8,5 +8,5 @@ A barra de notícias traz títulos e links de fontes públicas: Exército Brasil
 **Nunca coloque aqui a planilha ou qualquer dado real.**
 
 ## Créditos
-- Fotos da tela História: Donatas Dabravolskas (CC BY-SA 4.0, recorte), Gustavo Siqueira (domínio público) e Rubens Costa Marques (CC BY-SA 4.0), via Wikimedia Commons. Links na própria tela.
+- Imagens da tela História: Gustavo Siqueira (domínio público) e Rubens Costa Marques (CC BY-SA 4.0), via Wikimedia Commons; capa de 1874 da Biblioteca Brasiliana Guita e José Mindlin, USP (domínio público). Links na própria tela.
 - Toques: partituras do Manual de Toques do Exército, C 20-5 (1998), montadas com notas gravadas pelas U.S. Army Bands (domínio público).
